@@ -1,9 +1,11 @@
 """
 Quantum Subgraph Identification Training Script
 
-Main file used to run experiments using parameterized quantum circuits (PQC) for subgraph detection tasks.
+Main file used to run experiments using 
+parameterized quantum circuits (PQC) for subgraph detection tasks.
 
-Allows configuration of circuit architecture, subgraph size, training parameters, and dataset input.
+Allows configuration of circuit architecture, 
+subgraph size, training parameters, and dataset input.
 
 Handles both standard and per-qubit evaluation modes,
 saves predictions and targets as CSVs for further analysis.
@@ -29,10 +31,20 @@ from shared.utils import (
     load_patterns_subgraph_isomorph_per_qubit_test
 )
 
-from subgraph.config import TRAIN_CONFIG, MODEL_CONFIG, TEST_CONFIG, BASE, OUTPUT_DIR, WANDB_CONFIG, OUTPUT_NAME
+from subgraph.config import (
+    TRAIN_CONFIG, 
+    MODEL_CONFIG, 
+    TEST_CONFIG, 
+    BASE, 
+    OUTPUT_DIR, 
+    WANDB_CONFIG, 
+    OUTPUT_NAME
+)
+
 from subgraph.accuracy import *
 
 def main():
+    
 
     device = torch.device(
         "cuda" if torch.cuda.is_available()
@@ -40,30 +52,23 @@ def main():
         else "cpu"
     )
 
-    metadata = get_metadata(device)
-    with open(run_dir / "train_metadata.json", "w") as f:
-        json.dump(metadata, f, indent=4)
-
     host = MODEL_CONFIG["host"]
     subgraph = MODEL_CONFIG["subgraph"]
     layers = MODEL_CONFIG["layers"]
     find = TRAIN_CONFIG["find"]
     epochs = TRAIN_CONFIG["epochs"]
     samplings = TRAIN_CONFIG["samplings"]
+
+    weight_shapes: dict[str, tuple[int, ...]] = {}
 
     run_params = [host, subgraph, layers, epochs, samplings]
     run_dir = create_run_directory(OUTPUT_DIR, run_params)
 
     base = pathlib.Path(BASE)
 
-    weight_shapes: dict[str, tuple[int, ...]] = {}
-
-    host = MODEL_CONFIG["host"]
-    subgraph = MODEL_CONFIG["subgraph"]
-    layers = MODEL_CONFIG["layers"]
-    find = TRAIN_CONFIG["find"]
-    epochs = TRAIN_CONFIG["epochs"]
-    samplings = TRAIN_CONFIG["samplings"]
+    metadata = get_metadata(device)
+    with open(run_dir / "train_metadata.json", "w") as f:
+        json.dump(metadata, f, indent=4)
 
     dataset_train = (
     load_patterns_subgraph_per_qubit_train(
