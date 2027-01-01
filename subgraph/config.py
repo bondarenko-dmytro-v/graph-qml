@@ -4,7 +4,7 @@
 
 # Experiment
 
-BASE = "Subgraph/node/data/datasets"
+BASE = "subgraph/node/data/datasets"
 
 LAYERS_BY_TARGET = {
     15:  [4, 4, 4, 2, 2, 2, 5, 5, 5],
@@ -48,10 +48,10 @@ TEST_CONFIG = {
 }
 
 DATA_CONFIG = {
-    "data_root": "Subgraph/node/data/datasets",
+    "data_root": "subgraph/node/data/datasets",
 }
 
-OUTPUT_DIR = "Subgraph/node/output/runs"
+OUTPUT_DIR = "subgraph/node/output/runs"
 OUTPUT_NAME = 0
 
 WANDB_CONFIG = {
@@ -76,8 +76,8 @@ TEST_DATA = 2900
 TARGET_PARAMETERS = 60
 
 # Paths, relative to the graph-qml project root
-DATA_ROOT = "Subgraph/node/data/datasets"
+DATA_ROOT = "subgraph/node/data/datasets"
 TRAIN_FILE = "graph-6_subgraph-4_3000_iso_train.pt"
 TEST_FILE = "graph-6_subgraph-4_3000_iso_test.pt"
-OUTPUT_ROOT = "Subgraph/node/output/runs"
+OUTPUT_ROOT = "subgraph/node/output/runs"
 """
