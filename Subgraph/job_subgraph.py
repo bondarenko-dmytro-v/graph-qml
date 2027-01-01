@@ -186,13 +186,23 @@ if __name__ == "__main__":
 
     base = pathlib.Path(flags.base)
 
-    base_output = (
-        pathlib.Path("/Users/home/Quantum_Computing/Pennylane/Subgraph/node/output")
+    from Subgraph.accuracy import *
+
+    from pathlib import Path
+    import os
+
+    run_dir = Path(os.environ["RUN_DIR"])
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    print(run_dir)
+
+    """base_output = (
+        pathlib.Path("/Users/dmytro_bondarenko_math_phd/QC_research/graph-qml/Subgraph/node/output")
         if flags.find == "y"
         else pathlib.Path(
-            "/Users/home/Quantum_Computing/Pennylane/Subgraph/graph/output"
+            "/Users/dmytro_bondarenko_math_phd/QC_research/graph-qml/Subgraph/graph/output"
         )
-    )
+    )"""
 
     dataset_train = (
         utils.load_patterns_subgraph_per_qubit_train(
@@ -245,10 +255,12 @@ if __name__ == "__main__":
         )
     )
 
+    approach_output = run_dir / f"Results_approach_{approach}"
+    print(approach_output)
+    approach_output.mkdir(parents=True, exist_ok=True)
+
     ext = (
-        f"Results_approach_"
-        + str(approach)
-        + f"/Subgraph_node-approach-{approach}-{flags.qubits}-{flags.subsize}-{n_parameters}-sampling_{flags.samplings}-epochs_{flags.epochs}-"
+        f"Subgraph_node-approach-{approach}-{flags.qubits}-{flags.subsize}-{n_parameters}-sampling_{flags.samplings}-epochs_{flags.epochs}-"
         if flags.find == "y"
         else f"Results_approach_"
         + str(approach)
@@ -257,22 +269,22 @@ if __name__ == "__main__":
 
     pd.DataFrame(targets["train"], columns=["sampling", "target"]).explode(
         "target"
-    ).to_csv(base_output / (ext + f"targets-train-{flags.name}.csv"), index=False)
+    ).to_csv(approach_output / (ext + f"targets-train-{flags.name}.csv"), index=False)
 
     pd.DataFrame(
         predictions["train"], columns=["sampling", "epoch", "prediction"]
     ).explode("prediction").to_csv(
-        base_output / (ext + f"predictions-train-{flags.name}.csv"), index=False
+        approach_output / (ext + f"predictions-train-{flags.name}.csv"), index=False
     )
 
     pd.DataFrame(targets["test"], columns=["sampling", "target"]).explode(
         "target"
-    ).to_csv(base_output / (ext + f"targets-test-{flags.name}.csv"), index=False)
+    ).to_csv(approach_output / (ext + f"targets-test-{flags.name}.csv"), index=False)
 
     pd.DataFrame(
         predictions["test"], columns=["sampling", "epoch", "prediction"]
     ).explode("prediction").to_csv(
-        base_output / (ext + f"predictions-test-{flags.name}.csv"), index=False
+        approach_output / (ext + f"predictions-test-{flags.name}.csv"), index=False
     )
 
     print("Epochs flag: ", flags.epochs)
