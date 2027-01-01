@@ -44,8 +44,6 @@ from subgraph.config import (
 from subgraph.accuracy import *
 
 def main():
-    
-
     device = torch.device(
         "cuda" if torch.cuda.is_available()
         else "mps" if torch.backends.mps.is_available()
@@ -109,8 +107,14 @@ def main():
         print("Number of parameters: ", n_parameters)
 
         # map to a quantum interface
-        dev = qml.device("default.qubit", wires=host+subgraph)
-        qnode = qml.QNode(circ, device=dev, interface="torch")
+        n_wires = host + subgraph
+
+        if device.type == "cuda":
+            qml_dev = qml.device("lightning.gpu", wires=n_wires)
+        else:
+            qml_dev = qml.device("default.qubit", wires=n_wires)
+
+        qnode = qml.QNode(circ, device=qml_dev, interface="torch")
 
         torch.manual_seed(123)
 
@@ -147,7 +151,7 @@ def main():
 
         kind = "node" if find == "y" else "graph"
         ext = (
-            f"Subgraph_{kind}-approach-{approach}-{host}-{subgraph}-"
+            f"subgraph_{kind}-approach-{approach}-{host}-{subgraph}-"
             f"{n_parameters}-sampling_{samplings}-epochs_{epochs}-"
         )
 
