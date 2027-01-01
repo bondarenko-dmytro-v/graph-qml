@@ -1,4 +1,13 @@
 [project]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
 name = "graph-qml"
 version = "0.1.0"
 requires-python = ">=3.13.17"
@@ -11,6 +20,6 @@ dependencies = [
     "pylatexenc>=2.12",
     "qiskit>=2.6.3",
     "scikit-learn>=1.10.0",
-    "torch>=2.16.0",
+    "torch>=2.14,<2.15",
     "wandb>=0.32.0",
 ]
