@@ -29,8 +29,8 @@ from shared.utils import (
     load_patterns_subgraph_isomorph_per_qubit_test
 )
 
-from Subgraph.config import TRAIN_CONFIG, MODEL_CONFIG, TEST_CONFIG, BASE, OUTPUT_DIR, WANDB_CONFIG, OUTPUT_NAME
-from Subgraph.accuracy import *
+from subgraph.config import TRAIN_CONFIG, MODEL_CONFIG, TEST_CONFIG, BASE, OUTPUT_DIR, WANDB_CONFIG, OUTPUT_NAME
+from subgraph.accuracy import *
 
 def main():
 

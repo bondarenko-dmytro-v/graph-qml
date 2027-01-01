@@ -186,7 +186,7 @@ if __name__ == "__main__":
 
     base = pathlib.Path(flags.base)
 
-    from Subgraph.accuracy import *
+    from subgraph.accuracy import *
 
     from pathlib import Path
     import os

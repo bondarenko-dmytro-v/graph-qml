@@ -12,7 +12,7 @@ Intended to be run after model training to asess performance across various expe
 import wandb
 import argparse
 
-from Subgraph.accuracy import *
+from subgraph.accuracy import *
 
 from pathlib import Path
 import os
