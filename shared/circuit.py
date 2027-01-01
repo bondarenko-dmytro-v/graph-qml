@@ -2076,3 +2076,108 @@ def Energy_circuit(
         XX_YY_layer(weight=weights_xx_yy[layer_index], num_qubits=num_qubits)
     # return qml.expval(gate_prod(qml.Z(index) for index in range(num_qubits))) # all qubit-measurements clumped together
     return [qml.expval(qml.Z(i)) for i in range(num_qubits)]  # per qubit
+
+
+def build_subgraph_circuit(circuit_id, layers, host, subgraph, find):
+    if circuit_id == "0":
+        weight_shapes = {
+            "weights_se": (layers, 3, host + subgraph)
+        }  # strongly entangling baseline circuit
+        circ = subgraph_circuit_strongly_ent_app2
+        approach = 0
+
+    elif circuit_id == "1":
+        weight_shapes = {"weights_sn": (layers, 4)}  # X + Y + Sn + Sn
+        circ = (
+            subgraph_other_circuit_app1_per_qubit
+            if find == "y"
+            else subgraph_other_circuit_app1
+        )
+        approach = 1
+
+    elif circuit_id == "2":
+        weight_shapes = {"weights_sn": (layers, 4)}  # X + Y + Sn + Sn
+        circ = (
+            subgraph_other_circuit_app2_per_qubit
+            if find == "y"
+            else subgraph_other_circuit_app2
+        )
+        approach = 2
+
+    elif circuit_id == "3":
+        weight_shapes = {
+            "weights_sn": (layers, 4),
+            "weights_ent": (1,),
+        }  # X + Y + Sn + Sn + entanglement
+        circ = (
+            subgraph_other_circuit_app3_per_qubit
+            if find == "y"
+            else subgraph_other_circuit_app3
+        )
+        approach = 3
+
+    elif circuit_id == "4":
+        weight_shapes = {"weights_sn": (layers, 6)}  # X + X + Y + Y + Sn + Sn
+        circ = (
+            subgraph_other_circuit_app4_per_qubit
+            if find == "y"
+            else subgraph_other_circuit_app4
+        )
+        approach = 4
+
+    elif circuit_id == "5":
+        weight_shapes = {"weights_sn": (layers, 6)}  # X + X + Y + Y + Sn + Sn
+        circ = (
+            subgraph_other_circuit_app5_per_qubit
+            if find == "y"
+            else subgraph_other_circuit_app5
+        )
+        approach = 5
+
+    elif circuit_id == "6":
+        weight_shapes = {
+            "weights_sn": (layers, 6),
+            "weights_ent": (1,),
+        }  # X + X + Y + Y + Sn + Sn + entanglement
+        circ = (
+            subgraph_other_circuit_app6_per_qubit
+            if find == "y"
+            else subgraph_other_circuit_app6
+        )
+        approach = 6
+
+    elif circuit_id == "7":
+        weight_shapes = {"weights_sn": (layers, 3)}  # X + Y + Sn
+        circ = (
+            subgraph_other_circuit_app7_per_qubit
+            if find == "y"
+            else subgraph_other_circuit_app7
+        )
+        approach = 7
+
+    elif circuit_id == "8":
+        weight_shapes = {"weights_sn": (layers, 3)}  # X + Y + Sn
+        circ = (
+            subgraph_other_circuit_app8_per_qubit
+            if find == "y"
+            else subgraph_other_circuit_app8
+        )
+        approach = 8
+
+    elif circuit_id == "9":
+        weight_shapes = {
+            "weights_sn": (layers, 3),
+            "weights_ent": (1,),
+        }  # X + Y + Sn + entanglement
+        circ = (
+            subgraph_other_circuit_app9_per_qubit
+            if find == "y"
+            else subgraph_other_circuit_app9
+        )
+        approach = 9
+
+    else:
+        msg = f"Circuit {circuit_id} is unkown."
+        raise ValueError(msg)
+
+    return weight_shapes, circ, approach
