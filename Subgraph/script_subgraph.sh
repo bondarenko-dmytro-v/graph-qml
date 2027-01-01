@@ -16,7 +16,13 @@
 # 120 -> layers: 30,  30,  30,  20,  20,  20,  40,  40,  40
 
 #!/bin/bash
-cd "$(dirname "$0")/.." # always move to the root directory (here: Pennylane)
+set -e
+
+cd "$(dirname "$0")/.." # always move to the root directory (here: graph-qml)
+
+RUN_ID="$(date '+%Y%m%d_%H%M%S')_$(uuidgen | tr -d '-' | cut -c1-8)"
+export RUN_DIR="$PWD/Subgraph/node/output/runs/$RUN_ID"
+mkdir -p "$RUN_DIR"
 
 # Parameters: 1 x layers
 # python3 -m Subgraph.job_subgraph -l 3 -q 6 -sub 4 -n 0 -c "0" -f "y" -b "/Users/home/Quantum_Computing/Pennylane/Subgraph/node/data/datasets" -dtrain "graph-6_subgraph-4_3000_iso_train.pt" -dtest "graph-6_subgraph-4_3000_iso_test.pt" -e 10 -s 2
@@ -34,10 +40,10 @@ cd "$(dirname "$0")/.." # always move to the root directory (here: Pennylane)
 #python3 -m Subgraph.job_subgraph -l 15 -q 6 -sub 4 -n 0 -c "4" -f "y" -b "/Users/home/Quantum_Computing/Pennylane/Subgraph/node/data/datasets" -dtrain "graph-6_subgraph-4_3000_iso_train.pt" -dtest "graph-6_subgraph-4_3000_iso_test.pt" -e 50 -s 3
 
 # Parameters: 6 x layers
-#python3 -m Subgraph.job_subgraph -l 15 -q 6 -sub 4 -n 0 -c "5" -f "y" -b "/Users/home/Quantum_Computing/Pennylane/Subgraph/node/data/datasets" -dtrain "graph-6_subgraph-4_3000_iso_train.pt" -dtest "graph-6_subgraph-4_3000_iso_test.pt" -e 50 -s 3
+# python3 -m Subgraph.job_subgraph -l 15 -q 6 -sub 4 -n 0 -c "5" -f "y" -b "/Users/home/Quantum_Computing/Pennylane/Subgraph/node/data/datasets" -dtrain "graph-6_subgraph-4_3000_iso_train.pt" -dtest "graph-6_subgraph-4_3000_iso_test.pt" -e 50 -s 3
 
 # Parameters: 6 x layers + 1
-python3 -m Subgraph.job_subgraph -l 10 -q 6 -sub 4 -n 0 -c "6" -f "y" -b "/Users/home/Quantum_Computing/Pennylane/Subgraph/node/data/datasets" -dtrain "graph-6_subgraph-4_3000_iso_train.pt" -dtest "graph-6_subgraph-4_3000_iso_test.pt" -e 10 -s 2
+# python3 -m Subgraph.job_subgraph -l 10 -q 6 -sub 4 -n 0 -c "6" -f "y" -b "/Users/dmytro_bondarenko_math_phd/QC_research/graph-qml/Subgraph/node/data/datasets" -dtrain "graph-6_subgraph-4_3000_iso_train.pt" -dtest "graph-6_subgraph-4_3000_iso_test.pt" -e 20 -s 2
 
 # Parameters: 3 x layers
 # python3 -m Subgraph.job_subgraph -l 10 -q 6 -sub 4 -n 0 -c "7" -f "y" -b "/Users/home/Quantum_Computing/Pennylane/Subgraph/node/data/datasets" -dtrain "graph-6_subgraph-4_3000_iso_train.pt" -dtest "graph-6_subgraph-4_3000_iso_test.pt" -e 5 -s 2
@@ -49,4 +55,4 @@ python3 -m Subgraph.job_subgraph -l 10 -q 6 -sub 4 -n 0 -c "6" -f "y" -b "/Users
 #python3 -m Subgraph.job_subgraph -l 30 -q 6 -sub 4 -n 0 -c "9" -f "y" -b "/Users/home/Quantum_Computing/Pennylane/Subgraph/node/data/datasets" -dtrain "graph-6_subgraph-4_3000_iso_train.pt" -dtest "graph-6_subgraph-4_3000_iso_test.pt" -e 25 -s 2
 
 # Process the results:
-python3 -m Subgraph.log_summary_wandb -q 6 -sub 4 -c 6 -n 0 -f "y" -e 10 -s 2 -i 2900 -pt 60
+python3 -m Subgraph.log_summary_wandb -q 6 -sub 4 -c 6 -n 0 -f "y" -e 20 -s 2 -i 2900 -pt 60

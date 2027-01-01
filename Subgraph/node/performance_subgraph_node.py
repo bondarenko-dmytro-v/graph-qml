@@ -69,10 +69,11 @@ def fit(
         # Initialize a new W&B run per sample with grouping by circuit
         run_name = f"Circuit_{approach}-sample_{sampling+1}"
         wandb_run = wandb.init(
+            entity="dmytro_bondarenko_phd",
             project=(
-                "Subgraph search per node with Pennylane"
+                "Subgraph search per node"
                 if find == "y"
-                else "Binary subgraph search with Pennylane"
+                else "Binary subgraph search"
             ),
             group=group_name,
             name=run_name,
