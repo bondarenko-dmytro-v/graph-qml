@@ -12,6 +12,77 @@ import numpy as np
 import pennylane as qml
 import torch
 
+import subprocess
+import platform
+import socket
+import os
+from importlib.metadata import distributions
+
+def get_execution_environment():
+    """Identify the execution environment."""
+
+    if platform.system() == "Darwin":
+        return "mac"
+
+    if socket.gethostname().startswith("cc-gpu"):
+        return "cluster"
+
+    if os.getenv("SLURM_JOB_ID"):
+        return "cluster"
+
+    return "unknown"
+
+def get_git_commit(repo_path):
+    """Return the current Git commit hash of a repository."""
+    return subprocess.check_output(
+        ["git", "rev-parse", "HEAD"],
+        cwd=repo_path,
+        text=True,
+    ).strip()
+
+def get_gpu_name(device):
+    """Return the GPU model or backend information."""
+
+    device = torch.device(device)
+
+    if device.type == "cuda":
+        return torch.cuda.get_device_name(device)
+
+    if device.type == "mps":
+        return "Apple GPU (MPS)"
+
+    return None
+
+dependencies = {
+    dist.metadata["Name"]: dist.version
+    for dist in distributions()
+}
+
+def get_metadata(device):
+    """Collect reproducibility metadata for an experiment."""
+
+    return {
+        "git": {
+            "siren_ringing_commit": get_git_commit("."),
+            "inr_module_commit": get_git_commit("../inr-module"),
+        },
+
+        "environment": {
+            "execution_environment": get_execution_environment(),
+            "hostname": socket.gethostname(),
+            "os": platform.system(),
+            "architecture": platform.machine(),
+            "python_version": platform.python_version(),
+            "device": str(device),
+            "gpu_name": get_gpu_name(device),
+            "cuda_version": torch.version.cuda,
+            "slurm_job_id": os.getenv("SLURM_JOB_ID"),
+            "execution_environment": get_execution_environment(),
+            "gpu_name": get_gpu_name(device),
+            "dependencies": dependencies,
+        },
+    }
+
 
 def graph_connectedness(
     *,
