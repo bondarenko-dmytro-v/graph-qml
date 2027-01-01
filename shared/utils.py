@@ -62,11 +62,6 @@ def get_metadata(device):
     """Collect reproducibility metadata for an experiment."""
 
     return {
-        "git": {
-            "siren_ringing_commit": get_git_commit("."),
-            "inr_module_commit": get_git_commit("../inr-module"),
-        },
-
         "environment": {
             "execution_environment": get_execution_environment(),
             "hostname": socket.gethostname(),
