@@ -168,9 +168,15 @@ print("CONTAINED: ", graphs_generated - balance)
 print("MUST be: ", 1500)
 
 final_dataset_torch = torch.tensor(np.array(final_dataset), dtype=torch.float)
+
+from pathlib import Path
+
+datasets_dir = Path(__file__).resolve().parents[1] / "datasets"
+datasets_dir.mkdir(parents=True, exist_ok=True)
+
 torch.save(
     final_dataset_torch,
-    "/Users/dmytro_bondarenko_math_phd/QC_research/graph-qml/subgraph/node/data/datasets/graph-6_subgraph-4_3000_iso_test.pt",
+    datasets_dir / "graph-6_subgraph-4_3000_iso_test.pt",
 )
 
 """
@@ -236,10 +242,9 @@ for point in final_dataset:
 
 final_dataset_train_torch = torch.tensor(np.array(new_dataset), dtype=torch.float)
 
-
 torch.save(
     final_dataset_train_torch,
-    "/Users/dmytro_bondarenko_math_phd/QC_research/graph-qml/subgraph/node/data/datasets/graph-6_subgraph-4_3000_iso_train.pt",
+    datasets_dir / "graph-6_subgraph-4_3000_iso_train.pt",
 )
 
 """
