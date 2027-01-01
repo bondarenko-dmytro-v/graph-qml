@@ -170,7 +170,7 @@ print("MUST be: ", 1500)
 final_dataset_torch = torch.tensor(np.array(final_dataset), dtype=torch.float)
 torch.save(
     final_dataset_torch,
-    "Subgraph/node/data/datasets/graph-6_subgraph-4_3000_iso_test.pt",
+    "/Users/dmytro_bondarenko_math_phd/QC_research/graph-qml/subgraph/node/data/datasets/graph-6_subgraph-4_3000_iso_test.pt",
 )
 
 """
@@ -239,7 +239,7 @@ final_dataset_train_torch = torch.tensor(np.array(new_dataset), dtype=torch.floa
 
 torch.save(
     final_dataset_train_torch,
-    "Subgraph/node/data/datasets/graph-6_subgraph-4_3000_iso_train.pt",
+    "/Users/dmytro_bondarenko_math_phd/QC_research/graph-qml/subgraph/node/data/datasets/graph-6_subgraph-4_3000_iso_train.pt",
 )
 
 """

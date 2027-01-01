@@ -87,5 +87,5 @@ for _ in range(num_samples):
 dataset = torch.tensor(np.array(dataset), dtype=torch.float)
 torch.save(
     dataset,
-    "/Users/home/Quantum_Computing/Pennylane/Subgraph/node/data/datasets/graph-6_subgraph-4_per_qubit_3000.pt",
+    "/Users/dmytro_bondarenko_math_phd/QC_research/graph-qml/subgraph/node/data/datasets/graph-6_subgraph-4_per_qubit_3000.pt",
 )
